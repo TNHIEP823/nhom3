@@ -122,10 +122,10 @@ footer{padding:35px 0 50px;color:var(--muted);text-align:center;font-size:13px}
 <div class="toast" id="toast" role="status"></div>
 <script>
 const defaultMembers=[
-{id:1,name:"Lục Hải Đăng",role:"Thành viên nhiệt huyết",bio:"Luôn mang đến nguồn năng lượng tích cực cho các hoạt động của nhóm.",avatar:"avatar1.jpg",facebook:"https://www.facebook.com/luc.hai.ang.2024",tags:["Thể thao","Game","lay bo"]},
+{id:1,name:"Lục Hải Đăng",role:"Thành viên nhiệt huyết",bio:"Luôn mang đến nguồn năng lượng tích cực cho các hoạt động của nhóm.",avatar:"avatar1.jpg",facebook:"https://www.facebook.com/luc.hai.ang.2024",tags:["Thể thao","Game",]},
 {id:2,name:"Lý Minh Đăng",role:"Chuyên gia sáng tạo",bio:"Yêu thích sáng tạo, khám phá ý tưởng và chia sẻ điều thú vị.",avatar:"avatar2.jpg",facebook:"https://www.facebook.com/miinh.dang.3115",tags:["Hóa học","Âm nhạc","Thể thao"]},
 {id:3,name:"Ma Khánh Đức",role:"Người truyền năng lượng",bio:"Thành viên vui vẻ, luôn sẵn sàng tham gia những trải nghiệm mới.",avatar:"avatar3.jpg",facebook:"https://www.facebook.com/kducmeomeoz",tags:["Game","Thể thao"]},
-{id:4,name:"Ma Thị Linh Hằng",role:"Nụ cười của nhóm",bio:"Mang đến sự kết nối và những khoảnh khắc vui vẻ cho cả nhóm.",avatar:"-avatar4.jpg",facebook:"https://www.facebook.com/liinh.hangg",tags:["Âm nhạc","Chụp ảnh"]},
+{id:4,name:"Ma Thị Linh Hằng",role:"Nụ cười của nhóm",bio:"Mang đến sự kết nối và những khoảnh khắc vui vẻ cho cả nhóm.",avatar:"avatar4.jpg",facebook:"https://www.facebook.com/liinh.hangg",tags:["Âm nhạc","Chụp ảnh"]},
 {id:5,name:"Luân Đức Hiệp",role:"Đồng đội đáng tin cậy",bio:"Quan tâm đến linh kiện, lập trình và luôn sẵn sàng cài windows.",avatar:"avatar5.jpg",facebook:"https://www.facebook.com/hiep.luan.388862",tags:["Công nghệ","Toán học","Lập trình","Game"]}
 ];
 const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return Array.isArray(v)?v:fallback}catch{return fallback}};
