@@ -33,6 +33,18 @@ footer{padding:35px 0 50px;color:var(--muted);text-align:center;font-size:13px}
 .map-card{display:flex;align-items:center;gap:18px;max-width:520px;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}.map-card img{width:150px;height:135px;object-fit:cover;flex:none}.map-card span{display:grid;gap:4px;padding:12px 14px 12px 0;line-height:1.5}.map-card small{color:var(--muted)}.map-card em{font-style:normal;font-weight:800;color:#4f63d9}
 @media(max-width:560px){.map-card{flex-direction:column;align-items:stretch}.map-card img{width:100%;height:180px}.map-card span{padding:0 14px 14px}}
 </style>
+<style>
+body{padding-bottom:40px}
+#xmas{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.flake{position:absolute;top:-30px;color:#8fb8f0;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
+.lights{display:flex;justify-content:space-around;border-top:2px solid #2f6b47}
+.lights i{width:11px;height:16px;border-radius:50%;animation:blink 1.2s infinite alternate;background:#e53950;box-shadow:0 0 10px currentColor;color:#e53950}
+.lights i:nth-child(3n+2){background:#1fa866;color:#1fa866;animation-delay:.4s}.lights i:nth-child(3n){background:#f4b521;color:#f4b521;animation-delay:.8s}
+@keyframes blink{to{opacity:.35}}
+.wish{margin:18px auto;max-width:640px;padding:12px 18px;text-align:center;font-weight:800;color:#fff;border-radius:99px;background:linear-gradient(90deg,#b5213b,#1d7a4c)}
+@media(prefers-reduced-motion:reduce){.flake{display:none}.lights i{animation:none}}
+</style>
 </head>
 <body class="light">
 <header class="wrap">
@@ -162,6 +174,14 @@ $("adminPanel").addEventListener("click",e=>{if(e.target===$("adminPanel"))$("ad
 $("menuBtn").onclick=()=>$("navlinks").classList.toggle("open");document.querySelectorAll(".navlinks a").forEach(a=>a.addEventListener("click",()=>$("navlinks").classList.remove("open")));
 $("themeBtn").onclick=()=>{document.body.classList.toggle("soft-light");document.body.style.background=document.body.classList.contains("soft-light")?"linear-gradient(135deg,#ffffff,#e9edff)":" "};
 $("year").textContent=new Date().getFullYear();renderMembers();renderHobbies();fillMemberForm();
+</script>
+<div id="xmas" aria-hidden="true"><div class="lights"></div></div>
+<script>
+(()=>{const box=document.getElementById("xmas");
+box.firstElementChild.innerHTML="<i></i>".repeat(Math.min(30,Math.floor(innerWidth/40)));
+for(let i=0;i<35;i++){const f=document.createElement("span");f.className="flake";f.textContent="❄";
+f.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*14}px;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*16}s`;box.appendChild(f)}
+const h=document.getElementById("home");if(h)h.insertAdjacentHTML("afterbegin",'<div class="wish" style="grid-column:1/-1">🎄 Nhóm 3 chúc bạn Giáng sinh an lành và Năm mới 2027 rực rỡ! 🎅</div>')})();
 </script>
 </body>
 </html>
